@@ -1,0 +1,15 @@
+# Easy Exec
+
+Easily execute commands from a text file.
+
+## Features
+
+If you store some frequently used commands in a text file, this extension provides an easy way to execute them. Simply place the cursor in the line whose text content is the command you want to execute and press `Ctrl + Shift + R` (or `Cmd + Shift + R` in Mac) to execute it.
+
+## Release Notes
+
+Users appreciate release notes as you update your extension.
+
+### 1.0.0
+
+- Initial release of Easy Exec
