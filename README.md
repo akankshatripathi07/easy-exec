@@ -10,6 +10,12 @@ If you store some frequently used commands in a text file, this extension provid
 
 Users appreciate release notes as you update your extension.
 
-### 1.0.0
+### 0.0.1
 
 - Initial release of Easy Exec
+
+### 0.0.2
+
+- Does not execute on comments (gives a warning instead).
+- Added tests.
+- Setup CI.
