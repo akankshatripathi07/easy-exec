@@ -3,6 +3,11 @@
   "displayName": "Easy Exec",
   "description": "Easily execute commands that are noted in a (text) file.",
   "version": "0.0.1",
+  "publisher": "Akanksha Tripathi",
+  "author": {
+    "name": "Akanksha Tripathi",
+    "email": "akankshatripathi.mnnit@gmail.com"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/akankshatripathi07/easy-exec.git"
