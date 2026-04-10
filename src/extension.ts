@@ -17,6 +17,12 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
 
+        // Comments must be ignored
+        if (lineText.startsWith('#') || lineText.startsWith('//')) {
+            vscode.window.showWarningMessage('Trying to execute a comment?');
+            return;
+        }
+
         // 2. Find the active terminal, or create a new one if none exists
         let terminal = vscode.window.activeTerminal;
         if (!terminal) {
