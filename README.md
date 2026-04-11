@@ -19,3 +19,8 @@ Users appreciate release notes as you update your extension.
 - Does not execute on comments (gives a warning instead).
 - Added tests.
 - Setup CI.
+
+### 0.0.3
+
+- Multiple line execution supports.
+- Will now ignore blank lines and comments.
