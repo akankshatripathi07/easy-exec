@@ -8,34 +8,48 @@ export function activate(context: vscode.ExtensionContext) {
             return;
         }
 
-        // 1. Get the text on the current line
-        const position = editor.selection.active;
-        const lineText = editor.document.lineAt(position.line).text.trim();
+        const selections = editor.selections;
+        let commands: string[] = [];
 
-        if (!lineText) {
-            vscode.window.showWarningMessage('The current line is empty.');
+        for (const selection of selections) {
+            const startLine = selection.start.line;
+            const endLine = selection.end.line;
+
+            for (let lineNum = startLine; lineNum <= endLine; lineNum++) {
+                const lineText = editor.document.lineAt(lineNum).text.trim();
+                if (lineText) {
+                    commands.push(lineText);
+                }
+            }
+        }
+
+        // Remove duplicates (important for overlapping selections)
+        commands = [...new Set(commands)];
+
+        // Filter out comments and empty lines
+        commands = commands.filter(line => {
+            const trimmed = line.trim();
+            return trimmed &&
+                !trimmed.startsWith('#') &&
+                !trimmed.startsWith('//') &&
+                !trimmed.startsWith('::');
+        });
+
+        if (commands.length === 0) {
+            vscode.window.showWarningMessage('No executable lines found.');
             return;
         }
 
-        // Comments must be ignored
-        if (lineText.startsWith('#') || lineText.startsWith('//') || lineText.startsWith("::")) {
-            vscode.window.showWarningMessage('Trying to execute a comment?');
-            return;
-        }
-
-        // 2. Find the active terminal, or create a new one if none exists
         let terminal = vscode.window.activeTerminal;
         if (!terminal) {
             terminal = vscode.window.createTerminal('Line Command Runner');
         }
 
-        // 3. Show the terminal panel to the user
-        // Passing `false` means the terminal won't steal focus from the text editor
-        terminal.show(false); 
+        terminal.show(false);
 
-        // 4. Send the text to the terminal and execute it
-        // The second parameter is `addNewLine` (defaults to true), which acts like pressing 'Enter'
-        terminal.sendText(lineText, true); 
+        for (const cmd of commands) {
+            terminal.sendText(cmd, true);
+        }
     });
 
     context.subscriptions.push(disposable);
