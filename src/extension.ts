@@ -18,7 +18,7 @@ export function activate(context: vscode.ExtensionContext) {
         }
 
         // Comments must be ignored
-        if (lineText.startsWith('#') || lineText.startsWith('//')) {
+        if (lineText.startsWith('#') || lineText.startsWith('//') || lineText.startsWith("::")) {
             vscode.window.showWarningMessage('Trying to execute a comment?');
             return;
         }
